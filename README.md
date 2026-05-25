@@ -38,6 +38,37 @@
 | Test | JUnit, Spring Security Test |
 | Tool | IntelliJ IDEA, Git, GitHub |
 
+## DB 설계
+
+<p align="center">
+  <img src="docs/images/database-erd.svg" alt="EAT US database ERD" width="900">
+</p>
+
+### 주요 테이블
+
+| 테이블 | 설명 |
+| --- | --- |
+| `member` | 회원 정보, 로그인 계정, 권한, 주소, 연락처를 저장합니다. |
+| `item` | 카페/음식점 이름, 연락처, 운영 시간, 상세 설명, 위치 좌표를 저장합니다. |
+| `item_img` | 카페/음식점 이미지 파일명, 원본명, URL, 대표 이미지 여부를 저장합니다. |
+| `cart` | 회원별 장바구니를 관리합니다. |
+| `cart_item` | 장바구니에 담긴 카페/상품 정보를 관리합니다. |
+| `orders` | 회원의 주문 정보와 주문 상태를 관리합니다. |
+| `order_item` | 주문에 포함된 상품 정보를 관리합니다. |
+| `member_item` | 회원과 카페/음식점 사이의 즐겨찾기 관계를 관리하는 매핑 테이블입니다. |
+
+### 관계 설계
+
+| 관계 | 설명 |
+| --- | --- |
+| `member` 1 : 1 `cart` | 한 회원은 하나의 장바구니를 가집니다. |
+| `cart` 1 : N `cart_item` | 하나의 장바구니에는 여러 상품을 담을 수 있습니다. |
+| `item` 1 : N `cart_item` | 하나의 상품은 여러 장바구니 항목에서 참조될 수 있습니다. |
+| `member` 1 : N `orders` | 한 회원은 여러 주문 내역을 가질 수 있습니다. |
+| `orders` 1 : N `order_item` | 하나의 주문에는 여러 주문 상품이 포함될 수 있습니다. |
+| `item` 1 : N `item_img` | 하나의 카페/상품은 여러 이미지를 가질 수 있습니다. |
+| `member` N : M `item` | 즐겨찾기 기능을 위해 회원과 상품을 매핑합니다. |
+
 ## 화면 미리보기
 
 ### 메인 화면

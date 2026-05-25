@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title desc">
+  <title id="title">EAT US Database ERD</title>
+  <desc id="desc">Entity relationship diagram for member, item, image, cart, order and favorite tables.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fb; }
+      .card { fill: #ffffff; stroke: #d7dce5; stroke-width: 1.5; rx: 12; }
+      .head { fill: #20242b; }
+      .head-text { fill: #ffffff; font: 700 18px Arial, sans-serif; }
+      .body-text { fill: #2f3540; font: 14px Arial, sans-serif; }
+      .key { fill: #f7b500; font: 700 13px Arial, sans-serif; }
+      .line { stroke: #6c7684; stroke-width: 2.2; fill: none; }
+      .label { fill: #4b5563; font: 700 13px Arial, sans-serif; }
+      .note { fill: #626d7c; font: 13px Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1180" height="760"/>
+  <text x="52" y="56" fill="#171a20" font-family="Arial, sans-serif" font-size="30" font-weight="700">EAT US Database Design</text>
+  <text x="52" y="84" class="note">Spring Data JPA entity model and core table relationships</text>
+
+  <g transform="translate(50 120)">
+    <rect class="card" width="240" height="230"/>
+    <rect class="head" width="240" height="48" rx="12"/>
+    <text class="head-text" x="20" y="31">member</text>
+    <text class="key" x="20" y="78">PK member_id</text>
+    <text class="body-text" x="20" y="105">name</text>
+    <text class="body-text" x="20" y="130">userid</text>
+    <text class="body-text" x="20" y="155">email UNIQUE</text>
+    <text class="body-text" x="20" y="180">password</text>
+    <text class="body-text" x="20" y="205">role, telNumber, address</text>
+  </g>
+
+  <g transform="translate(470 120)">
+    <rect class="card" width="250" height="250"/>
+    <rect class="head" width="250" height="48" rx="12"/>
+    <text class="head-text" x="20" y="31">item</text>
+    <text class="key" x="20" y="78">PK item_id</text>
+    <text class="body-text" x="20" y="105">itemNm</text>
+    <text class="body-text" x="20" y="130">price</text>
+    <text class="body-text" x="20" y="155">stockNumber</text>
+    <text class="body-text" x="20" y="180">itemDetail</text>
+    <text class="body-text" x="20" y="205">requests</text>
+    <text class="body-text" x="20" y="230">placesLa, placesMa</text>
+  </g>
+
+  <g transform="translate(880 120)">
+    <rect class="card" width="240" height="210"/>
+    <rect class="head" width="240" height="48" rx="12"/>
+    <text class="head-text" x="20" y="31">item_img</text>
+    <text class="key" x="20" y="78">PK item_img_id</text>
+    <text class="key" x="20" y="101">FK item_id</text>
+    <text class="body-text" x="20" y="128">imgName</text>
+    <text class="body-text" x="20" y="153">oriImgName</text>
+    <text class="body-text" x="20" y="178">imgUrl, repImgYn</text>
+  </g>
+
+  <g transform="translate(50 450)">
+    <rect class="card" width="240" height="160"/>
+    <rect class="head" width="240" height="48" rx="12"/>
+    <text class="head-text" x="20" y="31">cart</text>
+    <text class="key" x="20" y="78">PK cart_id</text>
+    <text class="key" x="20" y="101">FK member_id</text>
+    <text class="body-text" x="20" y="130">one cart per member</text>
+  </g>
+
+  <g transform="translate(470 470)">
+    <rect class="card" width="250" height="180"/>
+    <rect class="head" width="250" height="48" rx="12"/>
+    <text class="head-text" x="20" y="31">cart_item</text>
+    <text class="key" x="20" y="78">PK cart_item_id</text>
+    <text class="key" x="20" y="101">FK cart_id</text>
+    <text class="key" x="20" y="124">FK item_id</text>
+    <text class="body-text" x="20" y="153">selected cafe/item</text>
+  </g>
+
+  <g transform="translate(50 640)">
+    <rect class="card" width="240" height="90"/>
+    <rect class="head" width="240" height="42" rx="12"/>
+    <text class="head-text" x="20" y="28">orders</text>
+    <text class="key" x="20" y="66">PK order_id / FK member_id</text>
+  </g>
+
+  <g transform="translate(470 650)">
+    <rect class="card" width="250" height="90"/>
+    <rect class="head" width="250" height="42" rx="12"/>
+    <text class="head-text" x="20" y="28">order_item</text>
+    <text class="key" x="20" y="66">PK order_item_id / FK order_id, item_id</text>
+  </g>
+
+  <g transform="translate(840 450)">
+    <rect class="card" width="280" height="130"/>
+    <rect class="head" width="280" height="48" rx="12"/>
+    <text class="head-text" x="20" y="31">member_item</text>
+    <text class="key" x="20" y="78">FK member_id</text>
+    <text class="key" x="20" y="101">FK item_id</text>
+    <text class="body-text" x="20" y="122">favorite cafe mapping table</text>
+  </g>
+
+  <path class="line" d="M290 520 C370 520, 380 560, 470 560"/>
+  <text class="label" x="326" y="512">1 : N</text>
+
+  <path class="line" d="M720 560 C780 560, 780 360, 720 260"/>
+  <text class="label" x="738" y="435">N : 1</text>
+
+  <path class="line" d="M720 240 C785 240, 810 225, 880 225"/>
+  <text class="label" x="780" y="218">1 : N</text>
+
+  <path class="line" d="M170 350 C170 385, 170 410, 170 450"/>
+  <text class="label" x="188" y="405">1 : 1</text>
+
+  <path class="line" d="M170 350 C170 470, 170 560, 170 640"/>
+  <text class="label" x="188" y="620">1 : N</text>
+
+  <path class="line" d="M290 685 C370 685, 385 695, 470 695"/>
+  <text class="label" x="326" y="680">1 : N</text>
+
+  <path class="line" d="M720 695 C790 695, 810 320, 720 270"/>
+  <text class="label" x="740" y="652">N : 1</text>
+
+  <path class="line" d="M290 210 C360 210, 390 210, 470 210"/>
+  <text class="label" x="345" y="202">N : M</text>
+
+  <path class="line" d="M720 215 C795 330, 805 455, 840 515"/>
+  <text class="label" x="780" y="385">favorite</text>
+
+  <path class="line" d="M290 210 C570 375, 700 438, 840 515"/>
+</svg>
