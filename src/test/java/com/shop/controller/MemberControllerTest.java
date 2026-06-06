@@ -30,9 +30,13 @@ class MemberControllerTest {
     public Member createMember(String email, String password){
         MemberFormDto memberFormDto = new MemberFormDto();
         memberFormDto.setEmail(email);
+        memberFormDto.setUserid("test-user");
         memberFormDto.setName("홍길동");
-        memberFormDto.setAddress("서울시 마포구 합정동");
+        memberFormDto.setAddress1("서울시");
+        memberFormDto.setAddress2("마포구");
+        memberFormDto.setAddress3("합정동");
         memberFormDto.setPassword(password);
+        memberFormDto.setTelNumber("010-1234-5678");
         Member member = Member.createMember(memberFormDto, passwordEncoder);
         return memberService.saveMember(member);
     }
@@ -40,11 +44,11 @@ class MemberControllerTest {
     @DisplayName("로그인 성공 테스트")
     public void loginSuccessTest() throws Exception{
         String email = "test@email.com";
-        String password = "1234";
+        String password = "password123";
         this.createMember(email,password);
-        mockMvc.perform(formLogin().userParameter("email")
+        mockMvc.perform(formLogin().userParameter("userid")
                         .loginProcessingUrl("/members/login")
-                        .user(email).password(password))
+                        .user("test-user").password(password))
                 .andExpect(SecurityMockMvcResultMatchers.authenticated());
 
     }
@@ -53,11 +57,11 @@ class MemberControllerTest {
     @DisplayName("로그인 실패 테스트")
     public void loginFailTest() throws Exception{
         String email = "test@email.com";
-        String password = "1234";
+        String password = "password123";
         this.createMember(email,password);
-        mockMvc.perform(formLogin().userParameter("email")
+        mockMvc.perform(formLogin().userParameter("userid")
                         .loginProcessingUrl("/members/login")
-                        .user(email).password("12345"))
+                        .user("test-user").password("wrong-password"))
                 .andExpect(SecurityMockMvcResultMatchers.unauthenticated());
     }
 }

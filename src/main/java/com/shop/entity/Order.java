@@ -52,6 +52,11 @@ public class Order {
         order.setOrderDate(LocalDateTime.now());
         return order;
     }
+
+    public void cancelOrder(){
+        this.orderStatus = OrderStatus.CANCEL;
+    }
+
     /*
     public int getTotalPrice(){
         int totalPrice = 0;
@@ -59,14 +64,6 @@ public class Order {
             totalPrice += orderItem.getTotalPrice();
         }
         return totalPrice;
-    }
-
-    public void cancelOrder(){
-        this.orderStatus = OrderStatus.CANCEL;
-
-        for(OrderItem orderItem : orderItems){
-            orderItem.cancel();
-        }
     }
 
      */

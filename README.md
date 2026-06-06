@@ -194,3 +194,8 @@ http://localhost/
 - `target/`은 Maven 빌드 결과물이므로 GitHub에 올리지 않습니다.
 - `.idea/`는 IntelliJ 개인 설정 폴더이므로 GitHub에 올리지 않습니다.
 - README 이미지는 포트폴리오 참고 PDF에서 추출한 화면 자료입니다.
+- 발표 자료: [`docs/presentation/eat-us-portfolio.pptx`](docs/presentation/eat-us-portfolio.pptx)
+
+## License / 라이선스
+
+애플리케이션 소스 코드는 MIT License로 배포합니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요. `docs/images/`의 이미지와 발표 자료는 포트폴리오 설명용이며 별도 허가 없이 재배포하지 않습니다.

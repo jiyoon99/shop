@@ -39,13 +39,14 @@ class OrderServiceTest {
         item.setItemNm("테스트상품");
         item.setItemSellStatus(ItemSellStatus.SELL);
         item.setItemDetail("테스트 상품입니다.");
-        item.setPrice(1000);
-        item.setStockNumber(100);
+        item.setPrice("02-1234-5678");
+        item.setStockNumber("09:00-22:00");
         return itemRepository.save(item);
     }
     public Member saveMember(){
         Member member = new Member();
         member.setEmail("test@test.com");
+        member.setUserid("test-user");
         return memberRepository.save(member);
     }
 
@@ -56,17 +57,17 @@ class OrderServiceTest {
         Member member = saveMember();
 
         OrderDto orderDto = new OrderDto();
-        orderDto.setCount(10);
         orderDto.setItemId(item.getId());
 
-        Long orderId = orderService.order(orderDto, member.getEmail());
+        Long orderId = orderService.order(orderDto, member.getUserid());
 
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(EntityNotFoundException::new);
 
         List<OrderItem> orderItems = order.getOrderItems();
-        int totalPrice = orderDto.getCount()*item.getPrice();
-        assertEquals(totalPrice, order.getTotalPrice());
+        assertEquals(1, orderItems.size());
+        assertEquals(item.getId(), orderItems.get(0).getItem().getId());
+        assertEquals(OrderStatus.ORDER, order.getOrderStatus());
     }
 
     @Test
@@ -76,14 +77,12 @@ class OrderServiceTest {
         Member member = saveMember();
 
         OrderDto orderDto = new OrderDto();
-        orderDto.setCount(10);
         orderDto.setItemId(item.getId());
-        Long orderId = orderService.order(orderDto, member.getEmail());
+        Long orderId = orderService.order(orderDto, member.getUserid());
 
         Order order = orderRepository.findById(orderId).orElseThrow(EntityNotFoundException::new);
         orderService.cancelOrder(orderId);
 
         assertEquals(OrderStatus.CANCEL, order.getOrderStatus());
-        assertEquals(100, item.getStockNumber());
     }
 }

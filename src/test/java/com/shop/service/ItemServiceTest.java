@@ -61,8 +61,8 @@ class ItemServiceTest {
         itemFormDto.setItemNm("테스트상품");
         itemFormDto.setItemSellStatus(ItemSellStatus.SELL);
         itemFormDto.setItemDetail("테스트 상품입니다.");
-        itemFormDto.setPrice(1000);
-        itemFormDto.setStockNumber(100);
+        itemFormDto.setPrice("02-1234-5678");
+        itemFormDto.setStockNumber("09:00-22:00");
 
         List<MultipartFile> multipartFileList = createMultipartFiles();
         Long itemId = itemService.saveItem(itemFormDto,multipartFileList);

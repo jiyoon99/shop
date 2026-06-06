@@ -37,13 +37,14 @@ class CartServiceTest {
         item.setItemNm("테스트상품");
         item.setItemSellStatus(ItemSellStatus.SELL);
         item.setItemDetail("테스트 상품입니다.");
-        item.setPrice(1000);
-        item.setStockNumber(100);
+        item.setPrice("02-1234-5678");
+        item.setStockNumber("09:00-22:00");
         return itemRepository.save(item);
     }
     public Member saveMember(){
         Member member = new Member();
         member.setEmail("test@test.com");
+        member.setUserid("test-user");
         return memberRepository.save(member);
     }
 
@@ -54,17 +55,15 @@ class CartServiceTest {
         Member member = saveMember();
 
         CartItemDto cartItemDto = new CartItemDto();
-        cartItemDto.setCount(5);
         cartItemDto.setItemId(item.getId());
 
         Long cartItemId = cartService
-                .addCart(cartItemDto, member.getEmail());
+                .addCart(cartItemDto, member.getUserid());
 
         CartItem cartItem = cartItemRepository
                 .findById(cartItemId).orElseThrow(EntityNotFoundException::new);
 
         assertEquals(item.getId(), cartItem.getItem().getId());
-        assertEquals(cartItemDto.getCount(), cartItem.getCount());
 
 
     }

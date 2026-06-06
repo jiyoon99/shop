@@ -33,9 +33,13 @@ class CartTest {
     public Member createMember() {
         MemberFormDto memberFormDto = new MemberFormDto();
         memberFormDto.setEmail("test@email.com");
+        memberFormDto.setUserid("test-user");
         memberFormDto.setName("홍길동");
-        memberFormDto.setAddress("서울시 마포구 합정동");
-        memberFormDto.setPassword("1234");
+        memberFormDto.setAddress1("서울시");
+        memberFormDto.setAddress2("마포구");
+        memberFormDto.setAddress3("합정동");
+        memberFormDto.setPassword("password123");
+        memberFormDto.setTelNumber("010-1234-5678");
         return Member.createMember(memberFormDto, passwordEncoder);
     }
 

@@ -4,7 +4,9 @@ import lombok.extern.java.Log;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
-import java.io.FileOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.UUID;
 
 @Service
@@ -17,11 +19,9 @@ public class FileService {
         String extension = originalFileName
                 .substring(originalFileName.lastIndexOf("."));
         String savedFileName = uuid.toString() + extension;
-        String fileUploadFullUrl = uploadPath+"/"+savedFileName;
-        System.out.println(fileUploadFullUrl);
-        FileOutputStream fos = new FileOutputStream(fileUploadFullUrl);
-        fos.write(fileData);
-        fos.close();
+        Path uploadDirectory = Paths.get(uploadPath);
+        Files.createDirectories(uploadDirectory);
+        Files.write(uploadDirectory.resolve(savedFileName), fileData);
         return savedFileName;
     }
 

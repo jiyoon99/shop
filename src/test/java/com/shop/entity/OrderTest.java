@@ -43,10 +43,10 @@ class OrderTest {
     public Item createItem(){
         Item item = new Item();
         item.setItemNm("테스트 상품");
-        item.setPrice(10000);
+        item.setPrice("02-1234-5678");
         item.setItemDetail("상세 설명");
         item.setItemSellStatus(ItemSellStatus.SELL);
-        item.setStockNumber(100);
+        item.setStockNumber("09:00-22:00");
         item.setRegTime(LocalDateTime.now());
         item.setUpdateTime(LocalDateTime.now());
         return item;
@@ -62,7 +62,6 @@ class OrderTest {
             itemRepository.save(item);
             OrderItem orderItem = new OrderItem();
             orderItem.setItem(item);
-            orderItem.setCount(10);
             orderItem.setOrderPrice(1000);
             orderItem.setOrder(order);
             order.getOrderItems().add(orderItem);
@@ -86,7 +85,6 @@ class OrderTest {
             itemRepository.save(item);
             OrderItem orderItem = new OrderItem();
             orderItem.setItem(item);
-            orderItem.setCount(10);
             orderItem.setOrderPrice(1000);
             orderItem.setOrder(order);
             order.getOrderItems().add(orderItem);
