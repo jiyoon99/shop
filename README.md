@@ -6,7 +6,7 @@
   <img src="docs/images/portfolio-food-22.jpg" alt="EAT US main page" width="850">
 </p>
 
-## 프로젝트 소개
+## Project Overview / 프로젝트 소개
 
 `EAT US`는 카페와 음식점 정보를 등록하고, 사용자가 목록 조회와 상세 조회를 통해 원하는 장소를 찾아볼 수 있는 웹 애플리케이션입니다.  
 회원 기능, 관리자 등록 기능, 이미지 업로드, 장바구니/주문 흐름을 포함해 Spring MVC 기반 쇼핑몰 구조를 음식 웹사이트 콘셉트로 확장했습니다.
@@ -14,7 +14,7 @@
 이 저장소는 IntelliJ IDEA와 Java/Spring Boot 학습 과정에서 제작한 포트폴리오 프로젝트입니다.  
 화면 구성과 이미지 자료는 `음식 웹사이트.pdf` 포트폴리오 자료를 참고해 README 미리보기 이미지로 정리했습니다.
 
-## 핵심 기능
+## Key Features / 핵심 기능
 
 | 구분 | 기능 |
 | --- | --- |
@@ -25,7 +25,7 @@
 | 주문 | 단일 주문, 장바구니 주문, 주문 내역 조회, 주문 취소 |
 | 보안 | Spring Security 기반 인증/인가, 관리자 URL 권한 분리 |
 
-## 기술 스택
+## Tech Stack / 기술 스택
 
 | 영역 | 사용 기술 |
 | --- | --- |
@@ -38,13 +38,13 @@
 | Test | JUnit, Spring Security Test |
 | Tool | IntelliJ IDEA, Git, GitHub |
 
-## DB 설계
+## Database Design / DB 설계
 
 <p align="center">
   <img src="docs/images/database-erd.svg" alt="EAT US database ERD" width="900">
 </p>
 
-### 주요 테이블
+### Main Tables / 주요 테이블
 
 | 테이블 | 설명 |
 | --- | --- |
@@ -57,7 +57,7 @@
 | `order_item` | 주문에 포함된 상품 정보를 관리합니다. |
 | `member_item` | 회원과 카페/음식점 사이의 즐겨찾기 관계를 관리하는 매핑 테이블입니다. |
 
-### 관계 설계
+### Relationship Design / 관계 설계
 
 | 관계 | 설명 |
 | --- | --- |
@@ -69,33 +69,33 @@
 | `item` 1 : N `item_img` | 하나의 카페/상품은 여러 이미지를 가질 수 있습니다. |
 | `member` N : M `item` | 즐겨찾기 기능을 위해 회원과 상품을 매핑합니다. |
 
-## 화면 미리보기
+## Screen Preview / 화면 미리보기
 
-### 메인 화면
+### Main Screen / 메인 화면
 
 <p align="center">
   <img src="docs/images/portfolio-food-33.jpg" alt="EAT US item list" width="760">
 </p>
 
-### 카페 상세 화면
+### Cafe Detail / 카페 상세 화면
 
 <p align="center">
   <img src="docs/images/portfolio-food-35.jpg" alt="Cafe detail page" width="760">
 </p>
 
-### 카페 등록 화면
+### Cafe Registration / 카페 등록 화면
 
 <p align="center">
   <img src="docs/images/portfolio-food-31.jpg" alt="Cafe registration page" width="760">
 </p>
 
-### 회원가입 화면
+### Sign Up / 회원가입 화면
 
 <p align="center">
   <img src="docs/images/portfolio-food-23.jpg" alt="Member sign up page" width="760">
 </p>
 
-## 프로젝트 구조
+## Project Structure / 프로젝트 구조
 
 ```text
 src/main/java/com/shop
@@ -117,7 +117,7 @@ src/main/resources
 └── application-test.properties
 ```
 
-## 주요 구현 포인트
+## Implementation Highlights / 주요 구현 포인트
 
 - `Spring Security`를 사용해 로그인/로그아웃과 관리자 권한을 분리했습니다.
 - `JPA Auditing`으로 생성자, 수정자, 생성일, 수정일을 공통 엔티티에서 관리합니다.
@@ -126,9 +126,9 @@ src/main/resources
 - 장바구니와 주문 기능은 서비스 계층에서 재고 검증, 권한 검증, 주문 생성 흐름을 처리합니다.
 - 테스트 환경은 H2 인메모리 데이터베이스를 사용하도록 분리했습니다.
 
-## 실행 방법
+## Run / 실행 방법
 
-### 1. 데이터베이스 생성
+### 1. Create the Database / 데이터베이스 생성
 
 MySQL에서 `shop` 데이터베이스를 생성합니다.
 
@@ -144,7 +144,7 @@ spring.datasource.username=root
 spring.datasource.password=1234
 ```
 
-### 2. 이미지 업로드 폴더 생성
+### 2. Create the Image Upload Directory / 이미지 업로드 폴더 생성
 
 현재 이미지 업로드 경로는 아래와 같이 설정되어 있습니다.
 
@@ -155,7 +155,7 @@ uploadPath=file:///D:/shop1/
 
 Windows 기준으로 `D:/shop1/item` 폴더를 만든 뒤 실행합니다.
 
-### 3. 애플리케이션 실행
+### 3. Run the Application / 애플리케이션 실행
 
 ```bash
 ./mvnw spring-boot:run
@@ -173,7 +173,7 @@ mvnw.cmd spring-boot:run
 http://localhost/
 ```
 
-## 테스트
+## Tests / 테스트
 
 ```bash
 ./mvnw test
@@ -181,7 +181,7 @@ http://localhost/
 
 테스트 설정은 `src/main/resources/application-test.properties`의 H2 인메모리 데이터베이스를 사용합니다.
 
-## 개선 예정
+## Planned Improvements / 개선 예정
 
 - 운영 환경용 DB 계정과 업로드 경로를 profile별 설정으로 분리
 - 관리자 페이지 UI 개선
@@ -189,7 +189,7 @@ http://localhost/
 - 주문/장바구니 API 응답 형식 통일
 - 대표 화면 이미지와 샘플 데이터를 seed 데이터로 제공
 
-## 참고
+## References / 참고
 
 - `target/`은 Maven 빌드 결과물이므로 GitHub에 올리지 않습니다.
 - `.idea/`는 IntelliJ 개인 설정 폴더이므로 GitHub에 올리지 않습니다.
