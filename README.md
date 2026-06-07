@@ -117,7 +117,7 @@ src/main/resources
 └── application-test.properties
 ```
 
-## Implementation Highlights / 주요 구현 포인트
+## Development / 개발 방식
 
 - `Spring Security`를 사용해 로그인/로그아웃과 관리자 권한을 분리했습니다.
 - `JPA Auditing`으로 생성자, 수정자, 생성일, 수정일을 공통 엔티티에서 관리합니다.
@@ -125,6 +125,20 @@ src/main/resources
 - `MultipartFile`을 사용해 이미지 업로드와 파일 저장 로직을 분리했습니다.
 - 장바구니와 주문 기능은 서비스 계층에서 재고 검증, 권한 검증, 주문 생성 흐름을 처리합니다.
 - 테스트 환경은 H2 인메모리 데이터베이스를 사용하도록 분리했습니다.
+
+요청은 Controller에서 받고, 비즈니스 규칙과 transaction은 Service에 두며, JPA Repository와 QueryDSL 구현체가 데이터 조회를 담당하도록 계층을 나눴습니다. 화면 입력은 DTO로 전달하고 entity를 직접 form에 노출하지 않도록 구성했습니다.
+
+```text
+Thymeleaf form
+    ↓
+Controller + DTO validation
+    ↓
+Service transaction and authorization
+    ↓
+JPA Repository / QueryDSL
+    ↓
+MySQL or H2 test database
+```
 
 ## Run / 실행 방법
 
@@ -180,14 +194,6 @@ http://localhost/
 ```
 
 테스트 설정은 `src/main/resources/application-test.properties`의 H2 인메모리 데이터베이스를 사용합니다.
-
-## Planned Improvements / 개선 예정
-
-- 운영 환경용 DB 계정과 업로드 경로를 profile별 설정으로 분리
-- 관리자 페이지 UI 개선
-- 카페 위치 지도 기능 고도화
-- 주문/장바구니 API 응답 형식 통일
-- 대표 화면 이미지와 샘플 데이터를 seed 데이터로 제공
 
 ## References / 참고
 
