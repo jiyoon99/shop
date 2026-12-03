@@ -187,6 +187,10 @@ mvnw.cmd spring-boot:run
 http://localhost/
 ```
 
+### 4. Kakao Map Key / 카카오 지도 키 (선택)
+
+카페 위치 지도를 쓰려면 [Kakao Developers](https://developers.kakao.com/)에서 JavaScript 키를 발급받아 `src/main/resources/templates/layouts/layout1.html`의 `YOUR_KAKAO_JS_KEY`를 바꿉니다. 키는 저장소에 커밋하지 않습니다.
+
 ## Tests / 테스트
 
 ```bash
